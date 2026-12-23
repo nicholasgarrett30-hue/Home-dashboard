@@ -1,1 +1,175 @@
-<html><body style="background:black;color:white;"><h1>SYSTEM ONLINE</h1></body></html>
+
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+<meta name="apple-mobile-web-app-title" content="Home Command">
+
+<title>Home Command Center</title>
+
+<style>
+
+*{box-sizing:border-box;}
+
+body{background:#101820;color:white;font-family:Arial,sans-serif;margin:0;padding:20px;text-align:center;}
+
+h1{color:#65d9f5;font-size:25px;letter-spacing:3px;}
+
+#clock{font-size:65px;margin:15px;}
+
+#date{font-size:20px;color:#aabccc;margin-bottom:25px;}
+
+.tile{display:inline-block;vertical-align:top;width:46%;margin:1%;padding:22px 5px;background:#203443;border:1px solid #385568;border-radius:12px;color:white;text-decoration:none;font-size:22px;}
+
+.symbol{display:block;color:#65d9f5;font-size:36px;margin-bottom:10px;}
+
+small{display:block;color:#aabccc;font-size:13px;margin-top:8px;}
+
+.footer{color:#65d9f5;font-size:12px;margin:25px;}
+
+@media screen and (orientation:landscape){
+
+.tile{width:23%;padding:15px 5px;}
+
+#clock{font-size:48px;}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>HOME COMMAND CENTER</h1>
+
+<div id="clock">--:--</div>
+
+<div id="date"></div>
+
+<div class="tile">
+
+<span class="symbol">&#9673;</span>
+
+Tapo Cameras
+
+<small>Not connected</small>
+
+</div>
+
+<a class="tile" href="https://ring.com">
+
+<span class="symbol">&#9678;</span>
+
+Ring Cameras
+
+<small>Website</small>
+
+</a>
+
+<div class="tile">
+
+<span class="symbol">&#9788;</span>
+
+Smart Lights
+
+<small>Not connected</small>
+
+</div>
+
+<a class="tile" href="https://home.nest.com">
+
+<span class="symbol">&#9832;</span>
+
+Nest Thermostat
+
+<small>Website</small>
+
+</a>
+
+<div class="tile">
+
+<span class="symbol">&#9889;</span>
+
+Kasa Outlets
+
+<small>Not connected</small>
+
+</div>
+
+<div class="tile">
+
+<span class="symbol">&#9675;</span>
+
+Deebot Vacuum
+
+<small>Not connected</small>
+
+</div>
+
+<div class="tile">
+
+<span class="symbol">&#9835;</span>
+
+Alexa
+
+<small>External voice control</small>
+
+</div>
+
+<a class="tile" href="https://www.google.com/search?q=weather+Denair+CA">
+
+<span class="symbol">&#9729;</span>
+
+Weather
+
+<small>Local forecast</small>
+
+</a>
+
+<div class="footer">
+
+HOME COMMAND SYSTEM | VERSION 2.0
+
+</div>
+
+<script>
+
+function tick(){
+
+var d=new Date();
+
+var h=d.getHours();
+
+var m=d.getMinutes();
+
+var ap=h>=12?"PM":"AM";
+
+h=h%12||12;
+
+document.getElementById("clock").innerHTML=h+":"+(m<10?"0":"")+m+" "+ap;
+
+document.getElementById("date").innerHTML=d.toDateString();
+
+}
+
+tick();
+
+setInterval(tick,1000);
+
+</script>
+
+</body>
+
+</html>
