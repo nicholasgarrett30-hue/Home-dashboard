@@ -1,175 +1,259 @@
 
-
 <!DOCTYPE html>
-
 <html>
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <meta name="apple-mobile-web-app-capable" content="yes">
-
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-
 <meta name="apple-mobile-web-app-title" content="Home Command">
-
+<meta name="referrer" content="no-referrer">
 <title>Home Command Center</title>
-
 <style>
-
 *{box-sizing:border-box;}
-
-body{background:#101820;color:white;font-family:Arial,sans-serif;margin:0;padding:20px;text-align:center;}
-
-h1{color:#65d9f5;font-size:25px;letter-spacing:3px;}
-
-#clock{font-size:65px;margin:15px;}
-
-#date{font-size:20px;color:#aabccc;margin-bottom:25px;}
-
-.tile{display:inline-block;vertical-align:top;width:46%;margin:1%;padding:22px 5px;background:#203443;border:1px solid #385568;border-radius:12px;color:white;text-decoration:none;font-size:22px;}
-
-.symbol{display:block;color:#65d9f5;font-size:36px;margin-bottom:10px;}
-
-small{display:block;color:#aabccc;font-size:13px;margin-top:8px;}
-
-.footer{color:#65d9f5;font-size:12px;margin:25px;}
-
-@media screen and (orientation:landscape){
-
-.tile{width:23%;padding:15px 5px;}
-
-#clock{font-size:48px;}
-
+body{
+background:#101820;
+color:white;
+font-family:Arial,sans-serif;
+margin:0;
+padding:20px;
+text-align:center;
 }
-
+h1{
+color:#65d9f5;
+font-size:25px;
+letter-spacing:3px;
+}
+#clock{font-size:65px;margin:15px;}
+#date{
+font-size:20px;
+color:#aabccc;
+margin-bottom:15px;
+}
+.tile{
+display:inline-block;
+vertical-align:top;
+width:46%;
+margin:1%;
+padding:22px 5px;
+background:#203443;
+border:1px solid #385568;
+border-radius:12px;
+color:white;
+text-decoration:none;
+font-size:22px;
+cursor:pointer;
+}
+.symbol{
+display:block;
+color:#65d9f5;
+font-size:36px;
+margin-bottom:10px;
+}
+small{
+display:block;
+color:#aabccc;
+font-size:13px;
+margin-top:8px;
+}
+.active{
+background:#16483d;
+border-color:#42d6a4;
+}
+.footer{
+color:#65d9f5;
+font-size:12px;
+margin:20px;
+}
+button{
+background:#203443;
+color:white;
+border:1px solid #385568;
+border-radius:8px;
+padding:12px;
+font-size:16px;
+margin:5px;
+}
+#status{
+color:#65d9f5;
+font-size:14px;
+margin:10px;
+min-height:20px;
+}
+@media screen and (orientation:landscape){
+.tile{width:23%;padding:15px 5px;}
+#clock{font-size:48px;}
+}
 </style>
-
 </head>
 
 <body>
 
 <h1>HOME COMMAND CENTER</h1>
-
 <div id="clock">--:--</div>
-
 <div id="date"></div>
+<div id="status">System ready</div>
 
 <div class="tile">
-
 <span class="symbol">&#9673;</span>
-
 Tapo Cameras
-
 <small>Not connected</small>
-
 </div>
 
 <a class="tile" href="https://ring.com">
-
 <span class="symbol">&#9678;</span>
-
 Ring Cameras
-
 <small>Website</small>
-
 </a>
 
-<div class="tile">
-
+<div class="tile active" onclick="testLight()">
 <span class="symbol">&#9788;</span>
-
 Smart Lights
-
-<small>Not connected</small>
-
+<small>Tap to turn test light on</small>
 </div>
 
 <a class="tile" href="https://home.nest.com">
-
 <span class="symbol">&#9832;</span>
-
 Nest Thermostat
-
 <small>Website</small>
-
 </a>
 
 <div class="tile">
-
 <span class="symbol">&#9889;</span>
-
 Kasa Outlets
-
 <small>Not connected</small>
-
 </div>
 
 <div class="tile">
-
 <span class="symbol">&#9675;</span>
-
 Deebot Vacuum
-
 <small>Not connected</small>
-
 </div>
 
 <div class="tile">
-
 <span class="symbol">&#9835;</span>
-
 Alexa
-
-<small>External voice control</small>
-
+<small>Voice Monkey bridge</small>
 </div>
 
 <a class="tile" href="https://www.google.com/search?q=weather+Denair+CA">
-
 <span class="symbol">&#9729;</span>
-
 Weather
-
 <small>Local forecast</small>
-
 </a>
 
+<div>
+<button onclick="setupToken()">Setup Alexa</button>
+<button onclick="clearToken()">Clear Token</button>
+</div>
+
 <div class="footer">
-
-HOME COMMAND SYSTEM | VERSION 2.0
-
+HOME COMMAND SYSTEM | VERSION 3.0
 </div>
 
 <script>
 
+var busy=false;
+
 function tick(){
-
 var d=new Date();
-
 var h=d.getHours();
-
 var m=d.getMinutes();
-
 var ap=h>=12?"PM":"AM";
-
 h=h%12||12;
-
-document.getElementById("clock").innerHTML=h+":"+(m<10?"0":"")+m+" "+ap;
-
-document.getElementById("date").innerHTML=d.toDateString();
-
+document.getElementById("clock").innerHTML=
+h+":"+(m<10?"0":"")+m+" "+ap;
+document.getElementById("date").innerHTML=
+d.toDateString();
 }
 
 tick();
-
 setInterval(tick,1000);
 
+function statusMessage(message){
+document.getElementById("status").textContent=message;
+}
+
+function setupToken(){
+var token=prompt("Enter your private Voice Monkey API token:");
+if(token){
+try{
+localStorage.setItem("vm_token",token.trim());
+statusMessage("Token saved on this device");
+}catch(e){
+statusMessage("Token storage unavailable");
+}
+}
+}
+
+function clearToken(){
+try{
+localStorage.removeItem("vm_token");
+statusMessage("Token removed");
+}catch(e){
+statusMessage("Unable to access token storage");
+}
+}
+
+function testLight(){
+
+if(busy){return;}
+
+var token;
+
+try{
+token=localStorage.getItem("vm_token");
+}catch(e){
+statusMessage("Token storage unavailable");
+return;
+}
+
+if(!token){
+statusMessage("Tap Setup Alexa first");
+return;
+}
+
+var url="https://api-v3.voicemonkey.io/trigger?token="
++encodeURIComponent(token)
++"&device=test-light-uew9g";
+
+busy=true;
+statusMessage("Sending light command...");
+
+try{
+
+var xhr=new XMLHttpRequest();
+xhr.open("GET",url,true);
+xhr.timeout=10000;
+
+xhr.onload=function(){
+busy=false;
+if(xhr.status>=200 && xhr.status<300){
+statusMessage("Alexa request accepted");
+}else{
+statusMessage("API error: "+xhr.status);
+}
+};
+
+xhr.onerror=function(){
+busy=false;
+statusMessage("Response blocked or network error. Check light.");
+};
+
+xhr.ontimeout=function(){
+busy=false;
+statusMessage("Request timed out. Check light.");
+};
+
+xhr.send(null);
+
+}catch(e){
+busy=false;
+statusMessage("Browser request failed");
+}
+
+}
+
 </script>
-
 </body>
-
 </html>
