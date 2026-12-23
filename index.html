@@ -1,31 +1,51 @@
+
+
 <!DOCTYPE html>
 
 <html>
 
 <head>
 
-<meta charset="UTF-8">
+<title>Home Command Center</title>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
 
-<title>Home Command Center</title>
+<body style="background:#101820;color:white;text-align:center;font-family:Arial;">
 
-<style>
+<h1>HOME COMMAND CENTER</h1>
 
-* { box-sizing: border-box; }
+<h2 id="clock"></h2>
 
-body {
+<p>Dashboard Online</p>
 
-  background: #101820;
+<p>Tapo Cameras</p>
 
-  color: white;
+<p>Ring Cameras</p>
 
-  font-family: Arial, sans-serif;
+<p>Smart Lights</p>
 
-  margin: 0;
+<p>Nest Thermostat</p>
 
-  padding: 20px;
+<p>Kasa Outlets</p>
 
-  text-align: center;
+<p>Deebot Vacuum</p>
+
+<script>
+
+function tick(){
+
+document.getElementById("clock").innerHTML=new Date().toLocaleTimeString();
+
+}
+
+tick();
+
+setInterval(tick,1000);
+
+</script>
+
+</body>
+
+</html>
