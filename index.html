@@ -300,6 +300,35 @@ statusMessage("Browser request failed");
 </div>
 
 <script>
+function updateWeather(){
+var x=new XMLHttpRequest();
+x.open("GET","https://api.open-meteo.com/v1/forecast?latitude=37.53&longitude=-120.80&current=temperature_2m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&temperature_unit=fahrenheit&timezone=America%2FLos_Angeles&forecast_days=3",true);
+x.onload=function(){
+try{
+var w=JSON.parse(x.responseText);
+document.getElementById("wxTemp").innerHTML=Math.round(w.current.temperature_2m)+"&deg;F";
+document.getElementById("wxInfo").innerHTML="Humidity: "+w.current.relative_humidity_2m+"%";
+var f="";
+for(var i=0;i<3;i++){
+f+=["Today","Tomorrow","Day 3"][i]+": "+Math.round(w.daily.temperature_2m_max[i])+"&deg; / "+Math.round(w.daily.temperature_2m_min[i])+"&deg;<br>";
+}
+document.getElementById("wxForecast").innerHTML=f;
+document.getElementById("wxSun").innerHTML="Sunrise: "+w.daily.sunrise[0].substring(11)+"<br>Sunset: "+w.daily.sunset[0].substring(11);
+}catch(e){
+document.getElementById("wxInfo").innerHTML="Weather data error";
+}
+};
+x.onerror=function(){
+document.getElementById("wxInfo").innerHTML="Connection failed";
+};
+x.send(null);
+}
+updateWeather();
+setInterval(updateWeather,600000);
+</script>
+</body>
+</html>
+
 
 function wxCondition(c){</body>
 </html>
