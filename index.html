@@ -124,6 +124,25 @@ Kasa Outlets
 <small>Not connected</small>
 </div>
 
+<div class="tile" onclick="testLight('test-light-uew9g')">
+<span class="symbol">&#9728;</span>
+Common Areas
+<small>Toggle Lights</small>
+</div>
+
+<div class="tile" onclick="testLight('archer-room-ugbr7')">
+<span class="symbol">&#9728;</span>
+Bedrooms
+<small>Toggle Lights</small>
+</div>
+
+<div class="tile" onclick="testLight('dining-room-chcwr')">
+<span class="symbol">&#9728;</span>
+Hallway
+<small>Toggle Lights</small>
+</div>
+
+
 <div class="tile">
 <span class="symbol">&#9675;</span>
 Deebot Vacuum
@@ -195,7 +214,8 @@ statusMessage("Unable to access token storage");
 }
 }
 
-function testLight(){
+function testLight(device){
+device = device || "test-light-uew9g";
 
 if(busy){return;}
 
@@ -215,7 +235,7 @@ return;
 
 var url="https://api-v3.voicemonkey.io/trigger?token="
 +encodeURIComponent(token)
-+"&device=test-light-uew9g";
++"&device="+encodeURIComponent(device);
 
 busy=true;
 statusMessage("Sending light command...");
